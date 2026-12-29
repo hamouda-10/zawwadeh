@@ -14,8 +14,16 @@
   const spokenTime = mins => timeLabel(mins) + (mins === 720 ? ' ظهرًا' : mins < 1080 ? ' بعد الظهر' : ' مساءً');
   const seats = ['عالترّاس', 'جوّا المطعم'];
   const partyLabel = n => n === 1 ? 'شخص واحد' : n === 2 ? 'شخصين' : n + (n <= 10 ? ' أشخاص' : ' شخص');
-  const state = { party: 2, seat: 0, date: 0, time: 1170 };
+  const state = { party: 2, seat: 0, date: 0, time: 1170, guestName: '', guestPhone: '', occasion: 'بدون مناسبة' };
+  const bookKey = 'zawwadeh.booking.v1';
   let ticket = false;
+  try {
+    const saved = JSON.parse(localStorage.getItem(bookKey) || 'null');
+    if (saved && saved.state) {
+      Object.assign(state, saved.state);
+      ticket = Boolean(saved.ticket);
+    }
+  } catch {}
 
   // Use UTC midnights as calendar keys so browser timezone and DST cannot shift the Amman date.
   function now() {
@@ -78,20 +86,33 @@
             <legend>وين بتحب تقعد؟</legend>
             <div class="zb-seats"></div>
           </fieldset>
+          <div class="zb-guest-fields">
+            <label><span>الاسم (اختياري)</span><input type="text" name="guestName" placeholder="اسم صاحب الحجز" value="${state.guestName}"></label>
+            <label><span>المناسبة</span>
+              <select name="occasion">
+                <option value="بدون مناسبة">بدون مناسبة</option>
+                <option value="عزومة عيلة">عزومة عيلة</option>
+                <option value="عيد ميلاد">عيد ميلاد</option>
+                <option value="جلسة عمل">جلسة عمل</option>
+                <option value="ذكرى زواج">ذكرى زواج</option>
+              </select>
+            </label>
+          </div>
           <button type="button" class="zb-order" data-cart-open hidden></button>
           <button class="zb-confirm" type="submit">${Z.icon('calendar')} جهّز بطاقة الحجز</button>
-          <small>التجربة للمعاينة فقط، ما رح ينرسل حجز للمطعم.</small>
+          <small>تُحفظ البطاقة في متصفحك — ما تم إرسال حجز فعلي للمطعم.</small>
         </form>
         <div class="zb-ticket" hidden>
           <h2 class="display" id="zb-ticket-heading" tabindex="-1">بطاقة الحجز</h2>
           <p class="zb-when"></p>
           <p class="zb-who"></p>
+          <p class="zb-extra"></p>
           <div class="zb-summary"></div>
           <div class="zb-actions">
             <button type="button" class="zb-confirm" data-edit>عدّل الحجز</button>
             <button type="button" data-clear>إلغاء الحجز</button>
           </div>
-          <small>بطاقة تجريبية، ما تمّ إرسال حجز للمطعم.</small>
+          <small>بطاقة تجريبية محفوظة في المتصفح فقط.</small>
         </div>
       </div>
     </div>`;
@@ -145,10 +166,26 @@
     }
   }
 
-  $('.zb-form').addEventListener('change', ({target}) => {
-    state[target.name] = +target.value;
+  $('.zb-form').addEventListener('change', ({ target }) => {
+    if (target.type === 'radio') state[target.name] = +target.value;
+    else state[target.name] = target.value;
+    try { localStorage.setItem(bookKey, JSON.stringify({ state, ticket })); } catch {}
     refreshForm();
   });
+  function showTicket() {
+    ticket = true;
+    $('.zb-form').hidden = true;
+    $('.zb-when').innerHTML = `<span>${localDate.format(state.date)}</span> <span>${spokenTime(state.time)}</span>`;
+    $('.zb-who').textContent = partyLabel(state.party) + ' · ' + seats[state.seat];
+    const extraBits = [];
+    if (state.guestName) extraBits.push(`باسم: ${state.guestName}`);
+    if (state.occasion && state.occasion !== 'بدون مناسبة') extraBits.push(state.occasion);
+    const extraEl = $('.zb-extra');
+    if (extraEl) extraEl.textContent = extraBits.join(' · ');
+    updateOrder();
+    $('.zb-ticket').hidden = false;
+    area.setAttribute('aria-labelledby', 'zb-ticket-heading');
+  }
   $('.zb-form').addEventListener('submit', event => {
     event.preventDefault();
     if (expired(state.date, state.time, now())) {
@@ -156,14 +193,14 @@
       Z.toast('مرّ وقت الحجز، اختار موعد جديد');
       return;
     }
-    ticket = true;
-    $('.zb-form').hidden = true;
-    $('.zb-when').innerHTML = `<span>${localDate.format(state.date)}</span> <span>${spokenTime(state.time)}</span>`;
-    $('.zb-who').textContent = partyLabel(state.party) + ' · ' + seats[state.seat];
-    updateOrder();
-    $('.zb-ticket').hidden = false;
-    area.setAttribute('aria-labelledby', 'zb-ticket-heading');
+    const nameIn = area.querySelector('[name="guestName"]');
+    const occIn = area.querySelector('[name="occasion"]');
+    if (nameIn) state.guestName = nameIn.value.trim();
+    if (occIn) state.occasion = occIn.value;
+    showTicket();
+    try { localStorage.setItem(bookKey, JSON.stringify({ state, ticket: true })); } catch {}
     $('.zb-ticket h2').focus();
+    Z.toast('تم تجهيز وحفظ بطاقة الحجز');
   });
   area.addEventListener('click', event => {
     const button = event.target.closest('button');
@@ -174,10 +211,12 @@
     }
     if (button.hasAttribute('data-edit') || button.hasAttribute('data-clear')) {
       if (button.hasAttribute('data-clear')) {
-        Object.assign(state, {party: 2, seat: 0, date: 0, time: 1170});
+        Object.assign(state, { party: 2, seat: 0, date: 0, time: 1170, guestName: '', occasion: 'بدون مناسبة' });
+        try { localStorage.removeItem(bookKey); } catch {}
         Z.toast('انلغت بطاقة الحجز');
       }
       ticket = false;
+      try { localStorage.setItem(bookKey, JSON.stringify({ state, ticket: false })); } catch {}
       $('.zb-ticket').hidden = true;
       $('.zb-form').hidden = false;
       area.setAttribute('aria-labelledby', 'zb-heading');
@@ -185,7 +224,14 @@
       $('#zb-heading').focus();
     }
   });
-  refreshForm();
+  const occSelect = area.querySelector('[name="occasion"]');
+  if (occSelect) occSelect.value = state.occasion || 'بدون مناسبة';
+  if (ticket && !expired(state.date, state.time, now())) {
+    showTicket();
+  } else {
+    ticket = false;
+    refreshForm();
+  }
   updateOrder();
   document.addEventListener('z:cartchange', updateOrder);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshForm(); });

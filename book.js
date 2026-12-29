@@ -1,7 +1,15 @@
 (() => {
   const menu = document.getElementById('menu');
   const { cats, items, icon, money } = window.Z;
-  const photos = ['feast', 'olives', 'sweet', 'mint'];
+  const photos = [
+    'assets/feast.webp',
+    'assets/fire.webp',
+    'assets/olives.webp',
+    'assets/zaatar.jpg',
+    'assets/sweet.webp',
+    'assets/lemon.webp',
+    'assets/sage_tea.jpg'
+  ];
   const folio = new Intl.NumberFormat('ar-EG');
 
   // The cloth cover is a little print of Amman above two lemon branches.
@@ -87,7 +95,7 @@
     return `
       <article class="zbook-back" inert>
         <header class="zbook-heading">
-          <img src="${Z.asset(photos[i])}" loading="lazy" alt="">
+          <img src="${photos[i]}" loading="lazy" alt="">
           <h3>${cat}</h3>
           <span class="zbook-number" aria-hidden="true">${folio.format(i + 1)}</span>
         </header>
@@ -103,7 +111,7 @@
     const attrs = canTurn ? `type="button" data-to="${next}" aria-label="اقلب إلى ${cats[next - 1]}"` : '';
     return `
       <${tag} class="zbook-front zbook-photo" ${attrs} inert>
-        <img src="${Z.asset(photos[i])}" alt="" loading="lazy">
+        <img src="${photos[i]}" alt="" loading="lazy">
       </${tag}>`;
   }
 

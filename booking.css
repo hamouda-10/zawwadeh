@@ -167,6 +167,36 @@
   background: var(--blue);
   border-color: var(--blue);
 }
+#booking .zb-guest-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 1.1em;
+}
+#booking .zb-guest-fields label {
+  display: grid;
+  gap: 5px;
+  font-size: .82em;
+  font-weight: 700;
+  color: var(--ink);
+}
+#booking .zb-guest-fields input,
+#booking .zb-guest-fields select {
+  position: static;
+  opacity: 1;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--zb-line);
+  background: #fffdf6;
+  color: var(--ink);
+  font-size: .95em;
+  font-weight: 500;
+  cursor: text;
+}
+#booking .zb-guest-fields select { cursor: pointer; }
+#booking .zb-extra { color: var(--red); font-size: .95em; }
 #booking .zb-order {
   margin-top: 1em;
   justify-content: flex-start;

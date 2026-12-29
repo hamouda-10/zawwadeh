@@ -1,0 +1,8 @@
+{
+  "name": "زوّادة — مطبخ شامي في جبل عمّان",
+  "description": "زوّادة، مطبخ شامي في جبل عمّان. لفّ بين أطباق الدار، رتّب سفرتك وتصفّح المنيو.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "zawwadeh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "زوّادة، مطبخ شامي في جبل عمّان. لفّ بين أطباق الدار، رتّب سفرتك وتصفّح المنيو.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check data.js && node --check table.js && node --check catalog.js && node --check book.js && node --check booking.js && node --check extras.js && node --check main.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

@@ -184,13 +184,16 @@
 }
 .zbook-back ul {
   flex: 1;
-  display: grid;
-  grid-template-rows: repeat(4, 1fr);
+  display: flex;
+  flex-direction: column;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 2px 0 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c2372044 transparent;
 }
-.zbook-back li { display: flex; gap: 4%; align-items: center; }
+.zbook-back li { display: flex; gap: 4%; align-items: center; padding-block: 8px; flex-shrink: 0; }
 .zbook-back li + li { border-top: 1px dashed #533d1d55; }
 .zbook-dish {
   display: grid;
@@ -250,17 +253,19 @@
 #menu .zbook-start:hover, #menu .zbook-next:enabled:hover, #menu .zbook-prev:hover { background-color: var(--paper); }
 .zbook-pager {
   display: flex;
-  width: min(570px, 94%);
+  width: min(820px, 94%);
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
   font-weight: 700;
-  font-size: clamp(14px, 3.8vw, 19px);
+  font-size: clamp(13px, 1.3vw, 17px);
 }
-#menu .zbook-tab { min-height: 44px; }
+#menu .zbook-tab { min-height: 40px; white-space: nowrap; }
 #menu .zbook-tab[aria-current="page"] {
   color: var(--yellow);
   text-decoration: underline;
-  text-underline-offset: .5em;
+  text-underline-offset: .45em;
   text-decoration-thickness: .12em;
 }
 #menu .zbook-next, #menu .zbook-prev {
