@@ -1,0 +1,315 @@
+/* The stage stays in place as the cover pivots around its right edge. */
+#menu {
+  --leaf: clamp(344px, min(43vw, 55svh), 476px);
+  --turn: 780ms;
+  --hinge: cubic-bezier(.46, .04, .19, 1);
+  --page-shadow: 0 16px 21px -12px #00082f7a, 0 31px 34px -24px #0209349c;
+  --gold: #ffda66;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(50px, 8svh, 100px) 0 clamp(40px, 6svh, 76px);
+  color: var(--paper);
+  background: var(--noise, none), var(--blue);
+}
+
+#menu button {
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#menu button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+#menu .zbook-controls [hidden] { display: none; }
+#menu .zbook-mural {
+  pointer-events: none;
+  position: absolute;
+  width: max(106%, 950px);
+  height: auto;
+  opacity: .075;
+  left: 50%;
+  top: 49%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  z-index: -1;
+}
+.zbook-stage {
+  position: relative;
+  width: calc(var(--leaf) * 2);
+  height: calc(var(--leaf) * 1.27);
+  margin-inline: auto;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.zbook-book {
+  position: absolute;
+  inset: 0;
+  transform: translateX(25%) rotate(-3deg);
+  transform-origin: 25% 50%;
+  perspective: calc(var(--leaf) * 6.7);
+  perspective-origin: 50% 50%;
+  transition: transform var(--turn) var(--hinge);
+}
+.zbook-open .zbook-book { transform: none; }
+.zbook-leaf {
+  position: absolute;
+  inset: 0 50% 0 0;
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  z-index: calc(20 - var(--index));
+  transition: transform var(--turn) var(--hinge) var(--wait, 0ms),
+    z-index 1ms linear calc(var(--wait, 0ms) + var(--turn) * .39);
+}
+.zbook-leaf.zbook-turned {
+  transform: rotateY(180deg);
+  z-index: calc(20 + var(--index));
+}
+.zbook-front, .zbook-back {
+  display: block;
+  direction: rtl;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: visibility 0s linear calc(var(--wait, 0ms) + var(--turn) * .39);
+}
+/* Keep the inactive face out of the paint tree on software-rendered WebKit. */
+.zbook-leaf:not(.zbook-turned) > .zbook-back,
+.zbook-turned > .zbook-front { visibility: hidden; }
+.zbook-front {
+  border-radius: 5px 0 0 5px;
+  box-shadow: -2px 2px #ffedcc, -4px 3px #c8af87, -5px 4px #fff1d2,
+    -6px 6px #a3865d, -8px 8px #882d18, var(--page-shadow);
+}
+#menu .zbook-cover {
+  color: #fff1d2;
+  background-color: #c23720;
+  background-image: var(--noise, none), repeating-linear-gradient(0deg, #63110012 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, #fff1de13 0 1px, transparent 1px 3px);
+  border-radius: 7px 4px 4px 7px;
+  box-shadow: inset 1px 1px 3px #fff1bf7a, inset -2px -2px 2px #671a08c9,
+    2px 3px #782510, var(--page-shadow);
+}
+.zbook-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 92%, #59120038 94%, #ffdaa733 95%, #6716022e);
+}
+#menu .zbook-print, #menu .zbook-logo, .zbook-title, .zbook-city {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+}
+#menu .zbook-logo { inset: 30% 14% auto; width: 72%; height: 27%; }
+.zbook-title, .zbook-city { height: auto; bottom: auto; line-height: 1.35; }
+.zbook-title { top: 56.8%; color: var(--gold); font-size: calc(var(--leaf) * .079); font-weight: 900; }
+.zbook-city { top: 89%; font-size: calc(var(--leaf) * .037); font-weight: 700; }
+.zbook-ribbon {
+  width: 6%;
+  height: 13%;
+  position: absolute;
+  top: 95%;
+  left: 15%;
+  transform: translateZ(-1px) rotate(4deg);
+  background: linear-gradient(#701809 30%, transparent 60%),
+    repeating-linear-gradient(45deg, #ffffff15 0 1px, transparent 1px 3px), var(--red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 81%, 0 100%);
+}
+.zbook-photo img, .zbook-heading img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+.zbook-photo::after, .zbook-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to left, #1b0e07a6, #36160340 5%, #ffefbb13 11%, transparent 20%);
+}
+.zbook-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  padding: 8% 8% 4% 11%;
+  border-radius: 0 5px 5px 0;
+  box-shadow: 2px 1px #bba37d, 4px 3px #ffedcc, 6px 4px #c8af87,
+    7px 6px #fff1d2, 9px 8px #a82a15, var(--page-shadow);
+  color: var(--ink);
+  background: var(--noise, none), #fff3d8;
+}
+.zbook-back::after {
+  background: linear-gradient(to right, #32150175, #6d411622 4%, #fcffef4d 10%, transparent 18%);
+}
+.zbook-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 3%;
+  border-bottom: 3px double currentColor;
+}
+.zbook-heading img { display: none; }
+#menu .zbook-heading h3 {
+  position: relative;
+  font-size: calc(var(--leaf) * .105);
+  line-height: 1.35;
+  color: #c6371d;
+  font-weight: 900;
+  margin: 0;
+}
+.zbook-number {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  aspect-ratio: 1;
+  border: 1px solid;
+  outline: 1px solid;
+  outline-offset: 2px;
+  border-radius: 50%;
+  font-weight: 900;
+  font-size: calc(var(--leaf) * .04);
+}
+.zbook-back ul {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.zbook-back li { display: flex; gap: 4%; align-items: center; }
+.zbook-back li + li { border-top: 1px dashed #533d1d55; }
+.zbook-dish {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr auto;
+  gap: .18em .5em;
+  align-items: baseline;
+  text-align: right;
+  font-size: calc(var(--leaf) * .049);
+  line-height: 1.36;
+}
+.zbook-dish strong { font-weight: 900; }
+.zbook-price { font-size: .82em; font-weight: 700; color: #b23519; white-space: nowrap; }
+.zbook-description { font-size: max(13px, .72em); color: #54412b; grid-column: 1 / -1; }
+#menu .zbook-add {
+  display: grid;
+  place-items: center;
+  border: 1.4px solid currentColor;
+  width: clamp(34px, calc(var(--leaf) * .095), 44px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition: background-color .2s, color .2s;
+}
+#menu .zbook-add:hover, #menu .zbook-add:focus-visible { background: var(--blue); color: var(--paper); }
+.zbook-ornament {
+  display: flex;
+  gap: .5em;
+  justify-content: center;
+  align-items: center;
+  color: #c23720;
+  font-size: calc(var(--leaf) * .05);
+}
+.zbook-ornament::before, .zbook-ornament::after { content: ""; width: 11%; border-top: 1px solid; }
+.zbook-controls {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(var(--leaf) * .12);
+  min-height: 54px;
+}
+#menu .zbook-start, #menu .zbook-next, #menu .zbook-prev {
+  background-color: var(--yellow);
+  color: var(--ink);
+  transition: background-color .2s;
+}
+#menu .zbook-start {
+  display: flex;
+  gap: 1.15em;
+  align-items: center;
+  padding: .68em 1.7em;
+  border-radius: 100px;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+#menu .zbook-start:hover, #menu .zbook-next:enabled:hover, #menu .zbook-prev:hover { background-color: var(--paper); }
+.zbook-pager {
+  display: flex;
+  width: min(570px, 94%);
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: clamp(14px, 3.8vw, 19px);
+}
+#menu .zbook-tab { min-height: 44px; }
+#menu .zbook-tab[aria-current="page"] {
+  color: var(--yellow);
+  text-decoration: underline;
+  text-underline-offset: .5em;
+  text-decoration-thickness: .12em;
+}
+#menu .zbook-next, #menu .zbook-prev {
+  border-radius: 50%;
+  width: clamp(36px, 10vw, 46px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+#menu .zbook-next:disabled { cursor: default; opacity: .5; }
+
+/* Keep the same 3D hinge on a phone, sliding the photo leaf offstage
+   and moving its photograph into the chapter header. */
+@media (max-width: 760px) {
+  #menu { --leaf: min(85vw, 405px); }
+  .zbook-stage { width: var(--leaf); height: max(485px, calc(var(--leaf) * 1.42)); }
+  .zbook-book { width: 200%; transform: rotate(-2deg); }
+  .zbook-open .zbook-book { transform: translateX(-50%); }
+  .zbook-open .zbook-photo, .zbook-open .zbook-ribbon { visibility: hidden; transition: visibility 0s var(--turn); }
+  .zbook-back { padding: 0 6% 4%; border-radius: 5px; }
+  .zbook-heading {
+    margin-inline: -7%;
+    position: relative;
+    height: 24%;
+    padding: 4% 7%;
+    border: 0;
+    align-items: flex-end;
+    color: var(--paper);
+    background: #56361c;
+  }
+  .zbook-heading img { display: block; position: absolute; inset: 0; }
+  .zbook-heading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, #1f0d03b8 95%);
+  }
+  #menu .zbook-heading h3, .zbook-number { z-index: 1; color: inherit; }
+  .zbook-number { align-self: flex-end; margin-bottom: 2%; }
+  .zbook-dish { font-size: max(16px, calc(var(--leaf) * .052)); }
+  .zbook-controls { margin-top: 40px; }
+  .zbook-pager { font-size: clamp(12px, 3.65vw, 18px); }
+}
+
+@media (max-width: 350px) {
+  .zbook-stage { height: 508px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menu { --turn: 0s; }
+  #menu .zbook-leaf { transition: none; }
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#163ca8">
+  <meta name="description" content="زوّادة، مطبخ شامي في جبل عمّان. لفّ بين أطباق الدار، رتّب سفرتك وتصفّح المنيو.">
+  <title>زوّادة — مطبخ شامي في جبل عمّان</title>
+  <link rel="icon" href="assets/sun.svg">
+  <link rel="preload" as="image" href="assets/musakhan.webp">
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="table.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="booking.css">
+  <script defer src="data.js"></script>
+  <script defer src="table.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="booking.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="wordmark" viewBox="0 0 200 100">
+        <g fill="currentColor" transform="rotate(-6 100 50)">
+          <text x="100" y="74" text-anchor="middle" font-family="Rakkas,serif" font-size="89" direction="rtl">زوّادة</text>
+          <path d="M16 77Q60 88 145 83Q56 100 16 77"/>
+          <path d="M56 24Q34 28 31 8Q53 5 56 24M55 20Q49 5 64 1Q70 13 55 20"/>
+        </g>
+      </symbol>
+      <symbol id="zstar" viewBox="-26 -26 52 52">
+        <path d="M0-25L4-12 14-21 11-8 24-10 14 0 24 8 11 8 15 21 4 13 0 25-4 13-14 21-11 8-24 9-14 0-24-10-11-8-14-21-4-12Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="leafmark" viewBox="0 0 78 42">
+        <path d="M73 32Q37 33 7 11" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M26 23Q20 4 3 7Q5 21 26 23M39 27Q20 19 7 33Q22 40 39 27M42 27Q41 7 25 2Q24 20 42 27M55 30Q71 22 67 6Q52 11 55 30M53 31Q39 28 30 40Q46 44 53 31" fill="currentColor"/>
+        <circle fill="currentColor" cx="48" cy="14" r="5"/>
+      </symbol>
+      <symbol id="sunrise" viewBox="0 0 88 53">
+        <path fill="currentColor" d="M20 47a24 24 0 0 1 48 0Q43 42 20 47M15 44L1 43 1 39 15 41ZM21 32L5 26 7 21 22 30ZM28 24L15 11 19 8 30 22ZM37 18L32 2 37 1 40 18ZM48 18L52 1 57 3 50 19ZM58 22L69 7 73 11 60 24ZM66 30L81 20 83 25 67 33ZM72 40L87 38 87 43 72 43Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a href="#table" class="skip">انتقل للسفرة</a>
+  <main>
+    <section id="home" aria-label="أطباق زوّادة" aria-roledescription="معرض أطباق">
+      <header class="topbar wrap">
+        <a href="#home" aria-label="زوّادة، الرئيسية" class="logo"><svg aria-hidden="true"><use href="#wordmark"/></svg></a>
+        <nav id="nav" aria-label="أقسام الموقع">
+          <a href="#home" class="current">الرئيسية</a><a href="#table">رتّب سفرتك</a><a href="#kitchen">مطبخنا</a><a href="#menu">المنيو</a><a href="#cold">المشروبات</a>
+        </nav>
+        <div class="top-actions">
+          <button type="button" class="bag-btn" data-cart-open aria-label="عرض سفرتك"><i data-icon="bag"></i><b data-cart-count>0</b></button>
+          <a class="book-btn" href="#booking"><i data-icon="calendar"></i> احجز طاولة</a>
+          <button type="button" class="hamburger" aria-label="قائمة التنقّل" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i></button>
+        </div>
+      </header>
+      <div class="spotlight">
+        <div class="copy">
+          <div class="category"><svg aria-hidden="true"><use href="#leafmark"/></svg> <span>من أطباق الدار</span></div>
+          <div class="dish-text" aria-live="polite" aria-atomic="true">
+            <h1><span>مسخّن</span> <span>الطابون</span></h1>
+            <p>دجاج محمّر على خبز الطابون، مع بصل مكرمل وسمّاق بلدي وصنوبر محمّص.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="gold" type="button" data-add="musakhan"><i data-icon="plus"></i> ضيفه عالسفرة</button>
+            <button id="discover" type="button" aria-expanded="false" aria-controls="ingredients"><i data-icon="leaf"></i><span>المكوّنات</span></button>
+          </div>
+          <div class="wheel-controls" role="group" aria-label="تغيير الطبق">
+            <button type="button" aria-label="الطبق السابق" data-step="-1"><i data-icon="right"></i></button>
+            <div class="counter" dir="ltr"><b>01</b><div class="rail"><span></span></div><span>04</span></div>
+            <button type="button" aria-label="الطبق التالي" data-step="1"><i data-icon="left"></i></button>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="orbit" aria-hidden="true">
+            <svg viewBox="-500 -500 1000 1000" class="rim"></svg>
+          </div>
+          <div class="wheel">
+            <div class="plates"></div>
+            <div class="dressing" aria-hidden="true">
+              <img class="garnish olive" src="assets/olive.webp" alt="">
+              <img class="garnish citrus" src="assets/citrus.webp" alt="">
+              <img class="garnish parsley" src="assets/parsley.webp" alt="">
+              <svg class="sparks" viewBox="0 0 64 64" fill="currentColor"><path d="M13 56C8 52 2 27 6 24S15 50 13 56M22 44Q14 8 20 4T22 44M29 45Q42 7 49 12T29 45"/></svg>
+            </div>
+            <div class="price-mark">
+              <svg viewBox="0 0 120 120" aria-hidden="true"></svg>
+              <strong>8.5</strong><span>د.أ</span>
+            </div>
+            <ul id="ingredients" aria-hidden="true"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="ribbon" aria-hidden="true"></div>
+    </section>
+    <section id="table"></section>
+    <section id="kitchen" class="wrap" aria-labelledby="kitchen-title">
+      <div class="k-head">
+        <h2 class="display" id="kitchen-title">من إيدينا <span>لسفرتك</span></h2>
+        <div class="k-arrows">
+          <button type="button" aria-label="المشهد السابق" data-k="-1"><i data-icon="right"></i></button>
+          <button type="button" aria-label="المشهد التالي" data-k="1"><i data-icon="left"></i></button>
+        </div>
+      </div>
+      <div class="folds"></div>
+    </section>
+    <section id="menu"></section>
+    <section id="booking"></section>
+    <section id="cold" aria-labelledby="cold-title">
+      <div class="wrap k-head">
+        <h2 class="display" id="cold-title">إشي <span>بارد؟</span></h2>
+        <div class="k-arrows">
+          <button type="button" aria-label="المشروب السابق" data-drink="-1"><i data-icon="right"></i></button>
+          <button type="button" aria-label="المشروب التالي" data-drink="1"><i data-icon="left"></i></button>
+        </div>
+      </div>
+      <div class="bar"></div>
+    </section>
+    <section id="gather" class="wrap" aria-label="سفرات زوّادة الجاهزة">
+      <div class="g-mat" aria-hidden="true">
+        <div class="g-circle"></div><div class="g-stack"></div>
+      </div>
+      <div class="g-text">
+        <div class="category"><svg aria-hidden="true"><use href="#leafmark"/></svg> سفرات زوّادة الجاهزة</div>
+        <div aria-live="polite" class="g-desc">
+          <h2 class="display"></h2>
+          <p></p>
+        </div>
+        <button type="button" class="gold g-btn"><i data-icon="plus"></i> ضيف السفرة <b></b></button>
+      </div>
+      <div class="g-keys">
+        <button type="button" data-set="-1" aria-label="السفرة السابقة"><i data-icon="right"></i></button>
+        <div></div>
+        <button type="button" data-set="1" aria-label="السفرة التالية"><i data-icon="left"></i></button>
+      </div>
+    </section>
+    <section class="taboon" aria-label="من العجين للطابون">
+      <div class="wide-words" aria-hidden="true"></div>
+      <div class="split wrap">
+        <img src="assets/dough.webp" alt="عجين طازج يُحضّر يدويّاً" loading="lazy">
+        <div class="baked"><img src="assets/oven.webp" alt="خبز طابون ينتفخ على نار الحطب" loading="lazy"></div>
+        <div class="split-titles display" aria-hidden="true"><span>العجين</span><span>الطابون</span></div>
+        <div class="divide"><i data-icon="swap"></i></div>
+        <input class="scrubber" type="range" value="50" min="4" max="96" dir="ltr" aria-label="اسحب للمقارنة بين العجين وخبز الطابون">
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="sign"><svg aria-label="زوّادة" role="img"><use href="#wordmark"/></svg><p>مطبخ شامي في جبل عمّان</p></div>
+      <div><h3>منستناكم كل يوم</h3><p>من 12 الظهر لـ 11 بالليل</p></div>
+      <a class="gold" href="#booking">احجز طاولة <i data-icon="left"></i></a>
+      <a class="back" href="#home" aria-label="العودة للأعلى"><i data-icon="up"></i></a>
+    </div>
+    <div class="wrap credit"><span>زوّادة © 2026</span><span>تصميم وتطوير <b lang="en">MOHBUILD</b></span></div>
+  </footer>
+  <button type="button" class="mini-bag" data-cart-open aria-label="راجع سفرتك" hidden><i data-icon="bag"></i><b data-cart-count>0</b></button>
+  <div id="toast" role="status"></div>
+</body>
+</html>
